@@ -95,9 +95,6 @@ async function main() {
         update.water_litres = admin.firestore.FieldValue.delete();
       }
       batch.set(item.ref, update, { merge: true });
-      if (original.water_litres !== undefined) {
-        batch.update(item.ref, { water_liters: Number(water), water_litres: admin.firestore.FieldValue.delete() });
-      }
     }
     await batch.commit();
   }
